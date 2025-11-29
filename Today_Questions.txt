@@ -1,0 +1,56 @@
+React: Virtual DOM
+What is the Virtual DOM: The Virtual DOM is a lightweight JavaScript representation (copy) of the actual DOM kept in memory by React. It's essentially a tree of JavaScript objects that mirrors the structure of the real DOM but is much faster to manipulate because it exists only in memory without any actual rendering.
+
+Performance benefits:
+
+Batching updates: React groups multiple state changes and updates DOM once instead of on every change
+Minimal DOM manipulation: Only changed elements are updated, not the entire tree
+Efficient diffing: React's reconciliation algorithm finds the smallest number of operations needed
+Avoids expensive reflows: Real DOM updates trigger browser reflows/repaints; 
+
+Key insight: Manipulating JavaScript objects (Virtual DOM) is ~100x faster than manipulating the real DOM because DOM operations involve layout calculations, style recalculations, and painting - all expensive browser operations.
+
+
+
+
+Node/Express: res.send() vs res.json()
+res.send():
+ Generic response method that automatically detects content type and sends the response. It can send strings, objects, buffers, or arrays, and sets the appropriate Content-Type header based on what you pass.
+
+res.send('<h1>Hello</h1>'); 
+
+
+
+res.send('Hello World');
+
+
+res.send({ name: 'John' });
+
+res.json():
+
+ Specifically designed for sending JSON responses. It converts the value to JSON using JSON.stringify() and sets Content-Type: application/json header explicitly.
+
+
+res.json({ name: 'John', age: 30 });
+
+
+
+res.json([1, 2, 3]);
+
+
+res.json(null);
+res.json(true);
+
+Why use res.json():
+
+Makes intent clear (this is a JSON API endpoint)
+Ensures proper Content-Type header
+Better for API consistency
+Some edge cases with res.send() might not set JSON header correctly
+
+SQL: Foreign Key
+What is a foreign key: A foreign key is a column (or set of columns) in one table that references the primary key of another table, creating a link/relationship between the two tables. It enforces referential integrity by ensuring that the value in the foreign key column must exist in the referenced table's primary key column.
+
+ FOREIGN KEY (customer_id) REFERENCES customers(customer_id)
+    ON DELETE CASCADE        -- Delete orders when customer deleted
+    ON UPDATE CASCADE 

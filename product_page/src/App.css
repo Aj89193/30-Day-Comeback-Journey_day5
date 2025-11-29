@@ -1,0 +1,39 @@
+.product{
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+align-items: center;
+padding-left:20px;
+margin-bottom: 10px;
+ 
+}
+
+.productImage{
+  width:80%;
+  height:80%;
+ 
+}
+.prodDesc{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+}
+.productsPage{
+  display: flex;
+  margin:1rem;
+}
+.productSearch{
+  height: auto;
+  width: fit-content;
+ display: flex;
+ justify-content: center;
+ align-items: center;
+}
+/* .App{
+  display: flex;
+  flex-wrap: wrap;
+} */
+ .nameProduct{
+  margin:1rem;
+ }
